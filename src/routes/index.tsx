@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
 const features = [
   { to: "/email", icon: Mail, title: "Smart Email Generator", desc: "Turn quick notes into polished emails in a formal, friendly or persuasive tone." },
   { to: "/planner", icon: CalendarCheck, title: "AI Task Planner", desc: "Add tasks, deadlines and priorities and get an organised daily or weekly schedule." },
-  { to: "/chat", icon: MessageSquare, title: "Workplace Chatbot", desc: "Get specific, practical answers to workplace questions, tailored to your role." },
+  { to: "/chat", icon: MessageSquare, title: "AI Chat Assistant", desc: "Chat about work or everyday topics and get practical, contextual answers." },
 ] as const;
 
 function Dashboard() {

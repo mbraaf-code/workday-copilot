@@ -12,7 +12,7 @@ import { useLocalStorage } from "@/lib/use-local-storage";
 import { chatReply } from "@/lib/ai.functions";
 
 export const Route = createFileRoute("/chat")({
-  head: () => ({ meta: [{ title: "Workplace Chatbot · AI Workplace Productivity Assistant" }, { name: "description", content: "Ask workplace questions and get practical, contextual advice." }, { property: "og:title", content: "Workplace Chatbot · AI Workplace Productivity Assistant" }, { property: "og:description", content: "Ask workplace questions and get practical, contextual advice." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: [{ title: "AI Chat Assistant · AI Workplace Productivity Assistant" }, { name: "description", content: "Chat with WorkMate about workplace questions and everyday topics." }, { property: "og:title", content: "AI Chat Assistant · AI Workplace Productivity Assistant" }, { property: "og:description", content: "Chat with WorkMate about workplace questions and everyday topics." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: ChatPage,
 });
 
@@ -20,8 +20,8 @@ type Msg = { role: "user" | "assistant"; content: string };
 const suggestions = [
   "How do I ask for a raise after one year in my role?",
   "My colleague keeps interrupting me in meetings. How should I handle it?",
-  "How can I run a more productive weekly team meeting?",
-  "How do I give constructive feedback to a junior team member?",
+  "Suggest a simple vegetarian dinner for tonight.",
+  "Explain why the sky is blue in simple terms.",
 ];
 
 function Formatted({ text }: { text: string }) {
@@ -69,7 +69,7 @@ function ChatPage() {
 
   return (
     <div>
-      <PageHeader title="Workplace Chatbot" description="Ask anything about work — communication, management, career or productivity." />
+      <PageHeader title="AI Chat Assistant" description="What’s on your mind — work, everyday life or something new to learn?" />
       <Card className="flex h-[calc(100dvh-14rem)] min-h-[28rem] flex-col gap-0 overflow-hidden p-0 shadow-card">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b p-3">
           <Input value={role} onChange={(e) => setRole(e.target.value)} placeholder="Your role (e.g. Marketing manager) for tailored advice" aria-label="Your role" className="h-9" />
@@ -81,7 +81,7 @@ function ChatPage() {
               <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-secondary text-primary"><Bot className="size-6" /></div>
               <p className="mt-3 font-semibold">Hi, I'm WorkMate. How can I help?</p>
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                {suggestions.map((s) => <button key={s} onClick={() => send(s)} className="rounded-lg border bg-card p-3 text-left text-sm hover:border-primary-glow hover:bg-accent">{s}</button>)}
+                {suggestions.map((s) => <Button key={s} variant="outline" onClick={() => send(s)} className="h-auto whitespace-normal p-3 text-left text-sm font-normal">{s}</Button>)}
               </div>
             </div>
           )}
@@ -109,7 +109,7 @@ function ChatPage() {
         <form onSubmit={(e) => { e.preventDefault(); void send(input); }} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 border-t p-3">
           <Textarea value={input} onChange={(e) => setInput(e.target.value)} rows={1} aria-label="Message"
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(input); } }}
-            placeholder="Ask a workplace question…" className="min-h-10 resize-none" />
+            placeholder="Ask about work or anything else…" className="min-h-10 resize-none" />
           <Button type="submit" disabled={loading || !input.trim()} aria-label="Send" className="h-10 bg-gradient-primary"><Send /></Button>
         </form>
       </Card>
