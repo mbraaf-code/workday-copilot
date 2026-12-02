@@ -18,7 +18,7 @@ const principles = [
   "You stay responsible for anything you send or act on.",
 ];
 
-const keys = ["wa.tasks", "wa.plannerPrefs", "wa.schedule", "wa.chat", "wa.role", "wa.emailPrefs"];
+const keys = ["wa.plannerPrefs", "wa.schedule", "wa.chat", "wa.role", "wa.emailPrefs"];
 
 function SettingsPage() {
   return (
@@ -36,13 +36,13 @@ function SettingsPage() {
       </Card>
       <Card className="gap-3 p-6 shadow-card">
         <h2 className="text-lg font-semibold">Saved data</h2>
-        <p className="text-sm text-muted-foreground">Your tasks, schedule, chat history and preferences are saved in this browser.</p>
+        <p className="text-sm text-muted-foreground">Your tasks are saved securely to your account online. Your schedule, chat history and preferences are saved in this browser.</p>
         <div>
           <Button variant="destructive" onClick={() => {
-            if (!confirm("Delete all saved tasks, schedules, chats and preferences?")) return;
+            if (!confirm("Delete the schedules, chats and preferences saved in this browser? Your tasks stay in your account.")) return;
             keys.forEach((k) => localStorage.removeItem(k));
             toast.success("Saved data cleared");
-          }}><Trash2 /> Clear saved data</Button>
+          }}><Trash2 /> Clear browser data</Button>
         </div>
       </Card>
     </div>

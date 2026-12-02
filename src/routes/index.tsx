@@ -2,8 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarCheck, Mail, MessageSquare, ListTodo, Flame, CheckCircle2 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Disclaimer } from "@/components/ai-bits";
-import { useLocalStorage } from "@/lib/use-local-storage";
-import type { Task } from "@/lib/planner-types";
+import { useUser } from "@/lib/use-session";
+import { useTasks } from "@/lib/use-tasks";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Dashboard · AI Workplace Productivity Assistant" }, { name: "description", content: "Your AI workspace for emails, schedules and workplace questions." }, { property: "og:title", content: "Dashboard · AI Workplace Productivity Assistant" }, { property: "og:description", content: "Your AI workspace for emails, schedules and workplace questions." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -17,7 +17,8 @@ const features = [
 ] as const;
 
 function Dashboard() {
-  const [tasks] = useLocalStorage<Task[]>("wa.tasks", []);
+  const { user } = useUser();
+  const { tasks } = useTasks(user?.id ?? null);
   const open = tasks.filter((t) => !t.done);
   const high = open.filter((t) => t.priority === "High").length;
   const stats = [

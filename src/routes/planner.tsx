@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { CalendarCheck, Loader2, Plus, Sparkles, Trash2, Lightbulb } from "lucide-react";
 import { toast } from "sonner";
@@ -13,6 +13,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { CopyButton, Disclaimer, PageHeader } from "@/components/ai-bits";
 import { useLocalStorage } from "@/lib/use-local-storage";
 import { planSchedule } from "@/lib/ai.functions";
+import { useUser } from "@/lib/use-session";
+import { useTasks } from "@/lib/use-tasks";
 import type { Priority, Schedule, Slot, Task } from "@/lib/planner-types";
 
 export const Route = createFileRoute("/planner")({
@@ -33,7 +35,8 @@ function scheduleToText(s: Schedule) {
 
 function PlannerPage() {
   const plan = useServerFn(planSchedule);
-  const [tasks, setTasks] = useLocalStorage<Task[]>("wa.tasks", []);
+  const { user, ready } = useUser();
+  const { tasks, loading: tasksLoading, add, update, remove } = useTasks(user?.id ?? null);
   const [prefs, setPrefs] = useLocalStorage("wa.plannerPrefs", { mode: "daily" as "daily" | "weekly", workStart: "09:00", workEnd: "17:00" });
   const [schedule, setSchedule] = useLocalStorage<Schedule | null>("wa.schedule", null);
   const [draft, setDraft] = useState({ title: "", deadline: "", priority: "Medium" as Priority, duration: 60 });
@@ -42,10 +45,11 @@ function PlannerPage() {
   function addTask(e: React.FormEvent) {
     e.preventDefault();
     if (!draft.title.trim()) { toast.error("Give the task a name."); return; }
-    setTasks([...tasks, { ...draft, title: draft.title.trim(), id: crypto.randomUUID(), done: false }]);
+    if (!user) { toast.error("Sign in to save tasks."); return; }
+    add.mutate({ ...draft, title: draft.title.trim() });
     setDraft({ ...draft, title: "", deadline: "" });
   }
-  const updateTask = (id: string, patch: Partial<Task>) => setTasks(tasks.map((t) => (t.id === id ? { ...t, ...patch } : t)));
+  const updateTask = (id: string, patch: Partial<Omit<Task, "id">>) => update.mutate({ id, patch });
 
   async function generate() {
     const open = tasks.filter((t) => !t.done);
@@ -96,26 +100,28 @@ function PlannerPage() {
                   <Input id="t-dur" type="number" min={5} max={1440} step={5} value={draft.duration} onChange={(e) => setDraft({ ...draft, duration: Math.max(5, Math.min(1440, Number(e.target.value) || 5)) })} />
                 </div>
               </div>
-              <Button type="submit" variant="secondary" className="w-full"><Plus /> Add task</Button>
+              <Button type="submit" variant="secondary" className="w-full" disabled={add.isPending}>{add.isPending ? <Loader2 className="animate-spin" /> : <Plus />} Add task</Button>
             </form>
           </Card>
 
           <Card className="gap-3 p-5 shadow-card">
             <h2 className="font-semibold">Your tasks <span className="text-sm font-normal text-muted-foreground">({tasks.length})</span></h2>
-            {tasks.length === 0 && <p className="text-sm text-muted-foreground">No tasks yet. Add your first one above.</p>}
+            {ready && !user && <p className="text-sm text-muted-foreground"><Link to="/auth" className="font-semibold text-primary">Sign in</Link> to save your tasks to your account.</p>}
+            {user && tasksLoading && <Skeleton className="h-12 w-full" />}
+            {user && !tasksLoading && tasks.length === 0 && <p className="text-sm text-muted-foreground">No tasks yet. Add your first one above.</p>}
             <ul className="space-y-2">
               {tasks.map((t) => (
                 <li key={t.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-lg border p-2">
                   <Checkbox checked={t.done} onCheckedChange={(v) => updateTask(t.id, { done: v === true })} aria-label={`Mark ${t.title} done`} />
                   <div className="min-w-0">
-                    <Input value={t.title} onChange={(e) => updateTask(t.id, { title: e.target.value })} aria-label="Task name" className={`h-8 border-transparent px-1 shadow-none focus-visible:border-input ${t.done ? "text-muted-foreground line-through" : ""}`} />
+                    <Input defaultValue={t.title} onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== t.title) updateTask(t.id, { title: v }); }} aria-label="Task name" className={`h-8 border-transparent px-1 shadow-none focus-visible:border-input ${t.done ? "text-muted-foreground line-through" : ""}`} />
                     <div className="mt-1 flex flex-wrap items-center gap-1.5 px-1 text-xs text-muted-foreground">
                       <button type="button" onClick={() => updateTask(t.id, { priority: t.priority === "High" ? "Medium" : t.priority === "Medium" ? "Low" : "High" })} className={`rounded-full border px-2 py-0.5 font-medium ${prioStyle[t.priority]}`} title="Click to change priority">{t.priority}</button>
                       <span>{t.duration} min</span>
                       {t.deadline && <span>· due {new Date(t.deadline + "T00:00").toLocaleDateString(undefined, { day: "numeric", month: "short" })}</span>}
                     </div>
                   </div>
-                  <Button variant="ghost" size="icon" aria-label={`Delete ${t.title}`} onClick={() => setTasks(tasks.filter((x) => x.id !== t.id))}><Trash2 /></Button>
+                  <Button variant="ghost" size="icon" aria-label={`Delete ${t.title}`} onClick={() => remove.mutate(t.id)}><Trash2 /></Button>
                 </li>
               ))}
             </ul>
