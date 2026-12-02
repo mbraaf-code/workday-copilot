@@ -1,52 +1,50 @@
 # Workday Copilot
+### AI Workplace Productivity Assistant
 
-Build a modern, responsive SaaS web application called AI Workplace Productivity Assistant.
+Workday Copilot is a modern, AI-powered workplace productivity application designed to help professionals simplify everyday tasks, improve communication and manage their time more effectively.
 
-Create a clean, professional dashboard with a sidebar, light blue, dark blue and white colour scheme, modern cards and simple icons.
+## Features
 
-Include three main features:
+### 1. Smart Email Generator
+- Generate professional emails based on user instructions.
+- Choose between Formal, Friendly and Persuasive tones.
+- Edit and copy generated emails.
 
-Smart Email Generator: Generate professional, realistic emails from user instructions. Include Formal, Friendly and Persuasive tone options. Allow users to edit and copy generated emails.
+### 2. AI Task Planner
+- Add tasks, deadlines and priority levels.
+- Generate daily and weekly schedules.
+- Organise tasks according to importance.
+- Suggest time slots to improve productivity.
+- Edit and manage schedules.
 
-AI Task Planner: Allow users to enter tasks, deadlines and priorities. Generate organised daily or weekly schedules, prioritise tasks and suggest time slots. Allow editing of schedules.
+### 3. AI Workplace Chatbot
+- Interactive AI workplace assistant.
+- Responds to workplace-related questions.
+- Provides contextual assistance with writing, planning and productivity.
 
-AI Workplace Chatbot: An interactive AI assistant that answers workplace-related questions with relevant, contextual and non-generic responses.
+## Key Features
+- Modern SaaS dashboard with sidebar navigation.
+- Responsive design for desktop and mobile.
+- Light blue, dark blue and white colour palette.
+- Editable and copyable AI-generated outputs.
+- Local storage for saving tasks and preferences.
+- Loading states and intuitive navigation.
+- Responsible AI disclaimer.
 
-Requirements:
+## Technology Stack
 
-Frontend only. No backend or database.
-
-Use local storage to save tasks and preferences.
-
-Use structured AI prompts for relevant responses.
-
-Make all AI-generated outputs editable and copyable.
-
-Include loading states and intuitive navigation.
-
-Add a responsible AI disclaimer reminding users to review AI-generated content.
-
-Ensure the application works on desktop and mobile.
-
-Use a polished, modern SaaS design. Prioritise functionality, simplicity and user experience. Avoid unnecessary features and integrations.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/de47bbd9-61dc-4796-8237-74b8e855d1c3).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- **TanStack Start**
+- **TypeScript**
+- **React**
+- **Tailwind CSS**
+- **Lovable**
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+To run the project locally:
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+1. Clone the repository.
+2. Install the project dependencies:
+
+```bash
+npm install
