@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- No database: tasks, schedule, chat history and preferences persist in localStorage via `useLocalStorage` (src/lib/use-local-storage.ts) — user asked for frontend-only.
+- AI calls go through server functions in src/lib/ai.functions.ts using the Lovable AI Gateway helper in ai.server.ts — keeps the key off the browser.
+- Every AI output must stay editable and copyable, and pages show the `Disclaimer` component — explicit user requirement.
