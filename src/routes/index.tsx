@@ -53,7 +53,10 @@ function Dashboard() {
           </Link>
         ))}
       </section>
-      <Disclaimer />
+      <div className="space-y-2">
+        <Disclaimer />
+        <Link to="/settings" className="inline-flex items-center gap-1 text-sm font-semibold text-primary">Read the full Responsible AI guidance in Settings <ArrowRight className="size-4" /></Link>
+      </div>
     </div>
   );
 }

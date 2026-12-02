@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Mail, CalendarCheck, MessageSquare, Sparkles } from "lucide-react";
+import { LayoutDashboard, Mail, CalendarCheck, MessageSquare, Settings, Sparkles } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar,
@@ -10,6 +10,7 @@ export const navItems = [
   { title: "Email Generator", url: "/email", icon: Mail },
   { title: "Task Planner", url: "/planner", icon: CalendarCheck },
   { title: "Workplace Chat", url: "/chat", icon: MessageSquare },
+  { title: "Settings", url: "/settings", icon: Settings },
 ] as const;
 
 export function AppSidebar() {
